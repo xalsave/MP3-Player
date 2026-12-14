@@ -26,4 +26,4 @@ Un convertidor conmutado (como el elevador) es un interruptor que se abre y se c
 3. ¿Qué ventaja tiene, en cuanto a ruido, la arquitectura con ESP32 clásico?
 
 ## En mis palabras
-- *(2026-12-14)* También aprendí que el rizado viene a ser las diversas mini fluctuaciones de voltaje e intensidad que ocurren cuando se proporciona una señal continua.
+- *(2026-12-14)* También aprendí que el rizado viene a ser las diversas mini fluctuaciones de voltaje que quedan encima de la continua a la salida de un convertidor conmutado (como el elevador) o de un rectificador. Una batería apenas tiene.

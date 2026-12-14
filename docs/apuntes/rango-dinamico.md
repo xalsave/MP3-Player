@@ -27,4 +27,4 @@ DR (dB) ≈ 6,02 · bits      →  16 bits ≈ 96 dB · 80 dB ≈ 13 bits efecti
 2. ¿Por qué no se ganaría nada con un DAC de 120 dB delante del KCX?
 
 ## En mis palabras
-- *(2026-12-14)* El kcx no promete una buena conexion BT con el resto de dispositivos y además tiene una mala relacion S/N en comparación a algoritmos y transmisores más recientes.
+- *(2026-12-14)* El KCX no promete una buena conexión BT con el resto de dispositivos y además limita la calidad: su rango dinámico es de 80 dB y obliga a un paso analógico (DAC → ADC), mientras que otros transmisores van todo en digital.

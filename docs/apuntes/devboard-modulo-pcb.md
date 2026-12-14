@@ -26,4 +26,4 @@ La primera placa casi siempre tiene algún fallo: hay que pedirla con margen par
 2. ¿Qué tendría que llevar de más tu PCB con un ESP32 clásico que no haga falta con un C3?
 
 ## En mis palabras
-- *(2026-12-14)* Una vez que tengamos el ganador, se pasará a una PCB insertando el módulo (el cuadrado metálico del procesador y sus diversas partes) y se prescindirá de la devboard que está más orientada al prototipado.
+- *(2026-12-14)* Una vez que tengamos el ganador, se pasará a una PCB insertando el módulo (el chip, la flash y el cristal bajo el blindaje metálico, más la antena, que queda fuera del metal) y se prescindirá de la devboard, que está más orientada al prototipado.

@@ -25,4 +25,4 @@ El ancho de banda de Bluetooth no alcanza para audio sin comprimir. Un **códec*
 2. ¿Qué diferencia hay entre *Bluetooth 5.3* y *A2DP*?
 
 ## En mis palabras
-- *(2026-12-14)* Una de las opciones a probar será el ESP32 que tiene una mejor antenas y capacidad de integración de buenos algoritmos.
+- *(2026-12-14)* Una de las opciones a probar será el ESP32 clásico, que hace A2DP estándar (mejor compatibilidad con auriculares), va todo en digital y permite integrar mejores códecs (como AAC).

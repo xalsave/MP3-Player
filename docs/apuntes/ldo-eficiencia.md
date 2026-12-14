@@ -28,4 +28,4 @@ Un **LDO** (regulador lineal de baja caída) baja la tensión **convirtiendo en 
 3. ¿Qué pasa con la salida de un LDO de 3,3 V con 300 mV de caída si la batería baja a 3,4 V?
 
 ## En mis palabras
-- *(2026-12-14)* Hoy he aprendido que un LDO pierde eficiencia porque no convierte toda la energía que le entra por energía de salida válida.
+- *(2026-12-14)* Hoy he aprendido que un LDO pierde eficiencia porque no convierte toda la energía que le entra en energía de salida válida: la diferencia, (Vin − Vout) · I, se pierde en calor.

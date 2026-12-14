@@ -1,0 +1,17 @@
+# PlatformIO
+.pio/
+.vscode/
+
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+_autosave-*
+*.lck
+
+# Sistema
+Thumbs.db
+desktop.ini
+
+# Datasheets y fichas de vendedor (copyright ajeno, solo en local)
+docs/datasheets/

@@ -3,11 +3,7 @@
 ## La idea
 Un convertidor conmutado (como el elevador) es un interruptor que se abre y se cierra muy rápido. A la salida da continua **con una pequeña onda encima**: eso es el **rizado**, y se mide en voltios pico a pico (Vpp).
 
-```
-5,05 V  ╱╲  ╱╲  ╱╲
-5,00 V ╱  ╲╱  ╲╱  ╲   ← 5 V "de continua" con ~100 mVpp de rizado
-4,95 V
-```
+![Rizado: 5 V de continua con unos 100 mVpp encima](../img/rizado.svg)
 
 **Cómo se reduce:**
 - **Condensador de depósito**, pegado al pin de alimentación del módulo: absorbe la onda justo donde se consume la corriente.

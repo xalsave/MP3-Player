@@ -15,3 +15,6 @@ desktop.ini
 
 # Datasheets y fichas de vendedor (copyright ajeno, solo en local)
 docs/datasheets/
+
+# Obsidian (bóveda en docs/; su config se regenera)
+.obsidian/

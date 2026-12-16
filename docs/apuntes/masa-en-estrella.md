@@ -5,10 +5,11 @@ Un cable o una pista de masa **no tiene 0 Ω**. Si por ella pasan las corrientes
 
 **Solución:** cada bloque lleva su masa por un camino propio hasta **un único punto común**, normalmente el condensador principal de la fuente. Así las corrientes de potencia no pasan por la masa del audio.
 
-```
-            ┌── PGND (potencia: KCX, DFPlayer)
-Fuente ─ ● ─┼── GND lógica (ESP32, TFT)
-  (C1)      └── AGND (audio)   ← hilo propio
+```mermaid
+flowchart LR
+  F["Fuente<br/>(C1 = punto común ●)"] --- P["PGND · potencia<br/>KCX, DFPlayer"]
+  F --- L["GND lógica<br/>ESP32, TFT"]
+  F --- A["AGND · audio<br/>hilo propio"]
 ```
 
 ## En este proyecto

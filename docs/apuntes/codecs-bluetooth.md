@@ -5,12 +5,12 @@ El ancho de banda de Bluetooth no alcanza para audio sin comprimir. Un **códec*
 
 **Se usa el mejor códec que tengan los dos aparatos.** Quien pone el techo es el receptor.
 
-| Códec | Notas |
-|---|---|
-| **SBC** | Obligatorio en A2DP. La calidad depende del *bitpool* que se negocie (en modo "alta calidad", unos 328 kbps) |
-| **AAC** | Más eficiente que SBC. Lo usa el iPhone (16 bits / 44,1 kHz) |
-| **aptX** | De Qualcomm, con licencia. El iPhone no lo tiene |
-| **LC3** | El de LE Audio. Necesita Bluetooth 5.2 o posterior (canales isócronos) |
+| Códec    | Notas                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------------ |
+| **SBC**  | Obligatorio en A2DP. La calidad depende del *bitpool* que se negocie (en modo "alta calidad", unos 328 kbps) |
+| **AAC**  | Más eficiente que SBC. Lo usa el iPhone (16 bits / 44,1 kHz)                                                 |
+| **aptX** | De Qualcomm, con licencia. El iPhone no lo tiene                                                             |
+| **LC3**  | El de LE Audio. Necesita Bluetooth 5.2 o posterior (canales isócronos)                                       |
 
 **Perfiles:** A2DP es el perfil de audio (lo hace el Bluetooth *clásico*); AVRCP es el de control (play, volumen).
 

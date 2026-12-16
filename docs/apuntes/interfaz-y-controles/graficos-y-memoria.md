@@ -2,7 +2,7 @@
 
 ## La idea
 
-**Paso 1 · Cuánto ocupa una pantalla.** La TFT tiene 240 × 280 píxeles. En [RGB565](../glosario.md#RGB565) cada píxel son 2 bytes:
+**Paso 1 · Cuánto ocupa una pantalla.** La TFT tiene 240 × 280 píxeles. En [RGB565](../../glosario.md#RGB565) cada píxel son 2 bytes:
 ```
 240 · 280 · 2 = 134 400 B ≈ 131 KB por pantalla completa sin comprimir
 icono 32×32 = 2 KB · icono 64×64 = 8 KB
@@ -13,11 +13,11 @@ icono 32×32 = 2 KB · icono 64×64 = 8 KB
 
 | Sitio | Espacio para gráficos | Para qué |
 |---|---|---|
-| [Flash](../glosario.md#Flash) 4 MB | ≈ 2,3 MB (el código ocupa ≈ 1,15 MB) → **≈ 17 pantallas sin comprimir**, muchas más en PNG o JPEG | Iconos, fuentes y la interfaz base: siempre disponibles |
+| [Flash](../../glosario.md#Flash) 4 MB | ≈ 2,3 MB (el código ocupa ≈ 1,15 MB) → **≈ 17 pantallas sin comprimir**, muchas más en PNG o JPEG | Iconos, fuentes y la interfaz base: siempre disponibles |
 | Flash 8 o 16 MB | Módulos WROOM-32E N8 / N16 | Lo mismo, con holgura |
 | **microSD** | GB | **Carátulas, fondos, temas.** Se cargan cuando hacen falta |
-| [SRAM](../glosario.md#RAM) | 520 KB, **compartida con Bluetooth** | Aquí se dibuja: **no cabe una pantalla entera con holgura** |
-| [PSRAM](../glosario.md#PSRAM) | 2 MB (variantes R2) | Pantallas enteras, animaciones |
+| [SRAM](../../glosario.md#RAM) | 520 KB, **compartida con Bluetooth** | Aquí se dibuja: **no cabe una pantalla entera con holgura** |
+| [PSRAM](../../glosario.md#PSRAM) | 2 MB (variantes R2) | Pantallas enteras, animaciones |
 
 **Paso 3 · Cómo se dibuja sin una pantalla entera en RAM.**
 
@@ -30,7 +30,7 @@ flowchart LR
   BUF -- "DMA por SPI" --> TFT["TFT 240×280"]
 ```
 
-- **Por franjas:** se dibuja un trozo, se envía por [DMA](../glosario.md#DMA) y se reutiliza el búfer. [LVGL](../glosario.md#LVGL) funciona así.
+- **Por franjas:** se dibuja un trozo, se envía por [DMA](../../glosario.md#DMA) y se reutiliza el búfer. [LVGL](../../glosario.md#LVGL) funciona así.
 - **Las carátulas ya vienen en tus MP3** (JPEG de 640×640). Lo más eficiente es que el **script del PC** las reduzca (por ejemplo a 200×200) y las guarde en la SD.
 - **Buses separados:** la TFT en un SPI (HSPI) y la SD en el controlador **SDMMC** o en el otro SPI (VSPI). Así dibujar no estorba a la lectura de la música.
 - **La música pide poco:** MP3 V0 ≈ 31 KB/s. ⏳ Medir la velocidad real de lectura de la SD.
@@ -43,12 +43,12 @@ flowchart TB
   APP -. "sin LVGL" .-> DRV
 ```
 
-[LovyanGFX](../glosario.md#LovyanGFX) se configura desde tu código; TFT_eSPI, editando un archivo de la librería. LVGL **no es [thread-safe](../glosario.md#Thread-safe)**: solo la usa la tarea de pantalla.
+[LovyanGFX](../../glosario.md#LovyanGFX) se configura desde tu código; TFT_eSPI, editando un archivo de la librería. LVGL **no es [thread-safe](../../glosario.md#Thread-safe)**: solo la usa la tarea de pantalla.
 
 ## En este proyecto
-Decidido el 2026-12-16 ([arquitectura v1](../arquitectura-v1.md)):
+Decidido el 2026-12-16 ([arquitectura v1](../../arquitectura-v1.md)):
 1. Módulo: se prototipa sin PSRAM (DevKit) y se elige en febrero con medidas.
-2. SD: se prueban SDMMC y SPI en el piloto ([pines de arranque y SD](pines-de-arranque-y-sd.md)).
+2. SD: se prueban SDMMC y SPI en el piloto ([pines de arranque y SD](../procesador-y-firmware/pines-de-arranque-y-sd.md)).
 3. **LVGL + LovyanGFX** (provisional). Las carátulas las reduce el script del PC.
 
 ## Compruébate

@@ -11,7 +11,7 @@ description: Cierra una sesión de trabajo del MP3-Player. Escribe la entrada de
    - En *Dudas y siguiente paso*, lo que quedó abierto.
 2. **Hito:** en `docs/hitos/`, marca ✅ las pruebas superadas (o ❌ con el motivo) y rellena el juicio si procede.
 3. **Datos:** cifras nuevas de las piezas → `docs/componentes.md`, con su fuente. Decisiones de arquitectura → `CLAUDE.md`.
-4. **Apuntes:** cada concepto técnico nuevo → nota en `docs/apuntes/` con el formato de las demás (idea, en este proyecto, compruébate, en mis palabras) y una línea en `docs/apuntes/README.md`. Enlázalos desde la entrada del diario.
+4. **Apuntes:** cada concepto técnico nuevo → nota en la subcarpeta de su tema dentro de `docs/apuntes/` (procesador y firmware, audio y Bluetooth, alimentación y ruido, hardware y PCB, interfaz y controles; si no encaja en ninguna, pregunta antes de crear otra), con el formato de las demás (idea, en este proyecto, compruébate, en mis palabras), y una línea en la tabla de su tema en `docs/apuntes/README.md`. Enlázalos desde la entrada del diario.
 4b. **Tablero `docs/estado.md`:** pon la fecha de hoy y actualiza:
    - *Siguiente sesión*: lo que toca ahora, con el material.
    - *Cola de tareas*: quita lo hecho y añade lo que ha quedado abierto.

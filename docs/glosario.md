@@ -9,7 +9,7 @@ Las notas enlazan aquí la primera vez que usan un término. Para más detalle, 
 
 ### A2DP
 Perfil Bluetooth para **enviar audio estéreo** de un aparato (emisor) a otro (receptor).
-→ El ESP32 es el emisor y los auriculares el receptor. [Nota](apuntes/codecs-bluetooth.md)
+→ El ESP32 es el emisor y los auriculares el receptor. [Nota](apuntes/audio-y-bluetooth/codecs-bluetooth.md)
 
 ### Absolute volume
 Función de [AVRCP](#AVRCP): el volumen lo aplica el **receptor** y avisa al emisor del valor (0–127).
@@ -34,7 +34,7 @@ Parámetro de [SBC](#SBC): cuántos bits se reparten en cada trama. Cuanto más 
 
 ### Bitrate
 Bits por segundo de un audio (kbps). Fija la **calidad** y el **tamaño** del archivo.
-→ MP3 a 192 kbps = 1,44 MB/min. [Nota](apuntes/formatos-y-almacenamiento.md)
+→ MP3 a 192 kbps = 1,44 MB/min. [Nota](apuntes/audio-y-bluetooth/formatos-y-almacenamiento.md)
 
 ### Bluedroid
 La **pila Bluetooth** que usa el ESP32: el software que habla los protocolos (A2DP, AVRCP…).
@@ -53,7 +53,7 @@ Convertidor conmutado que **sube o baja** la tensión según haga falta. Da 3,3 
 
 ### Búfer
 Memoria intermedia entre dos partes que van a **ritmos distintos**.
-→ 24 kB de PCM entre el decodificador y el Bluetooth (unos 140 ms). [Nota](apuntes/emisor-a2dp-esp32.md)
+→ 24 kB de PCM entre el decodificador y el Bluetooth (unos 140 ms). [Nota](apuntes/audio-y-bluetooth/emisor-a2dp-esp32.md)
 
 ## C
 
@@ -67,7 +67,7 @@ Función tuya que **otro código llama** cuando pasa algo ("cuando necesites aud
 
 ### Códec
 Programa que **comprime y descomprime** audio: MP3, AAC, SBC, FLAC…
-→ [Nota](apuntes/codecs-bluetooth.md)
+→ [Nota](apuntes/audio-y-bluetooth/codecs-bluetooth.md)
 
 ### Cola
 *Queue* de FreeRTOS: **buzón** por el que una tarea manda mensajes a otra sin pisarse los datos.
@@ -117,14 +117,14 @@ El **SDK oficial** de Espressif: compilador, FreeRTOS, drivers y la pila Bluetoo
 
 ### Flash
 Memoria **no volátil** (no se borra al apagar) donde se guarda el programa. Es externa al chip y se lee por SPI.
-→ 4 MB en tu placa. [Nota](apuntes/esp32-por-dentro.md)
+→ 4 MB en tu placa. [Nota](apuntes/procesador-y-firmware/esp32-por-dentro.md)
 
 ### Framebuffer
 Copia en RAM de **toda la pantalla**, píxel a píxel. Cómodo, pero ocupa mucho: 131 KB para 240×280 en RGB565.
 
 ### FreeRTOS
 **Sistema operativo** mínimo que reparte la CPU entre varias [tareas](#Tarea).
-→ Viene dentro de ESP-IDF. [Nota](apuntes/esp32-por-dentro.md)
+→ Viene dentro de ESP-IDF. [Nota](apuntes/procesador-y-firmware/esp32-por-dentro.md)
 
 ## G
 
@@ -166,7 +166,7 @@ Modo de compresión que aprovecha lo que **tienen en común** los canales izquie
 
 ### LDO
 *Low Dropout*: regulador lineal. Baja la tensión quemando la diferencia en calor: rinde Vout / Vin.
-→ Candidato para sacar 3,3 V de la LiPo. [Nota](apuntes/ldo-eficiencia.md)
+→ Candidato para sacar 3,3 V de la LiPo. [Nota](apuntes/alimentacion-y-ruido/ldo-eficiencia.md)
 
 ### LovyanGFX
 Librería de **dibujo para pantallas**: texto, líneas e imágenes, enviados por SPI + DMA. Se configura desde tu código.
@@ -174,13 +174,13 @@ Librería de **dibujo para pantallas**: texto, líneas e imágenes, enviados por
 
 ### LVGL
 Librería de **interfaces gráficas** para microcontroladores: menús, listas, animaciones. Dibuja por trozos para gastar poca RAM.
-→ Elegida para la UI (provisional), encima de [LovyanGFX](#LovyanGFX). **No es [thread-safe](#Thread-safe).** [Nota](apuntes/graficos-y-memoria.md)
+→ Elegida para la UI (provisional), encima de [LovyanGFX](#LovyanGFX). **No es [thread-safe](#Thread-safe).** [Nota](apuntes/interfaz-y-controles/graficos-y-memoria.md)
 
 ## N
 
 ### Núcleo
 Cada **CPU independiente** dentro del chip. El ESP32 tiene 2: pueden ejecutar dos cosas a la vez de verdad.
-→ Núcleo 0: Bluetooth. Núcleo 1: tu programa. [Nota](apuntes/esp32-por-dentro.md)
+→ Núcleo 0: Bluetooth. Núcleo 1: tu programa. [Nota](apuntes/procesador-y-firmware/esp32-por-dentro.md)
 
 ### NVS
 *Non-Volatile Storage*: zona pequeña de la flash para guardar **datos clave-valor** que sobreviven al apagado.
@@ -234,7 +234,7 @@ Memoria de trabajo **rápida y volátil** (se borra al apagar). El ESP32 tiene 5
 
 ### Rango dinámico
 Distancia entre la señal más fuerte y el ruido de fondo. 16 bit ≈ 96 dB.
-→ [Nota](apuntes/rango-dinamico.md)
+→ [Nota](apuntes/audio-y-bluetooth/rango-dinamico.md)
 
 ### Recompresión
 Comprimir con pérdidas algo que **ya se comprimió** con pérdidas: los defectos se suman.
@@ -291,7 +291,7 @@ Pulsador **mecánico** pequeño que hace clic. Barato y fácil de encontrar a ci
 
 ### Tarea
 Un **"programa dentro del programa"** con su propia pila, que FreeRTOS pone a correr. Puede haber muchas, aunque solo haya 2 núcleos.
-→ Tarea de audio, tarea de pantalla, tareas Bluetooth. [Nota](apuntes/esp32-por-dentro.md)
+→ Tarea de audio, tarea de pantalla, tareas Bluetooth. [Nota](apuntes/procesador-y-firmware/esp32-por-dentro.md)
 
 ### Tasa de muestreo
 **Muestras por segundo** de un audio: 44,1 kHz (CD) o 48 kHz (vídeo).

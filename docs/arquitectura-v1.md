@@ -1,9 +1,9 @@
 # Arquitectura v1 · ESP32 clásico
 
 **Decidido el 2026-12-16:** la v1 la hace un **ESP32 clásico** que decodifica el MP3 y lo emite por Bluetooth. Salen el DFPlayer, el KCX y el ESP32-C3.
-**Por qué:** la demo `firmware/pruebas/a2dp_mp3` suena bien con los Tune 770NC, todo el camino es digital (no hay tramo analógico en el que se cuele ruido) y el ESP32 hace A2DP estándar. Detalles: [Emisor A2DP con el ESP32](apuntes/emisor-a2dp-esp32.md).
+**Por qué:** la demo `firmware/pruebas/a2dp_mp3` suena bien con los Tune 770NC, todo el camino es digital (no hay tramo analógico en el que se cuele ruido) y el ESP32 hace A2DP estándar. Detalles: [Emisor A2DP con el ESP32](apuntes/audio-y-bluetooth/emisor-a2dp-esp32.md).
 
-Antes de leer: [El ESP32 por dentro](apuntes/esp32-por-dentro.md) · Datos de las piezas: [componentes.md](componentes.md)
+Antes de leer: [El ESP32 por dentro](apuntes/procesador-y-firmware/esp32-por-dentro.md) · Datos de las piezas: [componentes.md](componentes.md)
 
 **Estado de cada decisión:**
 - ✅ decidido
@@ -82,7 +82,7 @@ flowchart LR
 |---|---|---|
 | **LVGL + LovyanGFX**: LVGL monta la interfaz y LovyanGFX envía los píxeles por SPI + [DMA](glosario.md#DMA) | 🟡 | Piezas estándar (listas, barra de progreso) y encoder integrado. ⏳ Medir la RAM con BT activo |
 | **El script del PC prepara las carátulas** (reducidas, p. ej. a 200×200) **y el índice de títulos**, y los guarda en la SD | ✅ | El script ya hace falta para remuestrear a 44,1 kHz. El ESP32 solo lee archivos pequeños y listos, sin analizar ID3 ni decodificar JPEG de 640×640 mientras suena la música |
-| Iconos y fuentes en la flash; carátulas en la SD | ✅ | [Gráficos y memoria](apuntes/graficos-y-memoria.md) |
+| Iconos y fuentes en la flash; carátulas en la SD | ✅ | [Gráficos y memoria](apuntes/interfaz-y-controles/graficos-y-memoria.md) |
 
 ⏳ Sigue pendiente confirmar que el ST7789V3 admite [RGB565](glosario.md#RGB565): el datasheet del panel no trae el del controlador.
 
@@ -90,7 +90,7 @@ flowchart LR
 
 Regla fija: **[LVGL no es *thread-safe*](glosario.md#Thread-safe)**. Todo lo que toca la pantalla sale de **una sola tarea**; las demás le mandan mensajes por colas.
 
-**Punto de partida** (el de [El ESP32 por dentro](apuntes/esp32-por-dentro.md), paso 5), por confirmar con medidas:
+**Punto de partida** (el de [El ESP32 por dentro](apuntes/procesador-y-firmware/esp32-por-dentro.md), paso 5), por confirmar con medidas:
 
 ```mermaid
 flowchart LR
@@ -171,4 +171,4 @@ flowchart TB
 
 - **Rueda capacitiva tipo iPod** (disco frontal con los botones debajo). Con el ESP32 clásico choca con los pines táctiles: puede necesitar otro chip.
 - **App de PC tipo iTunes** para cargar música: recodificar a 44,1 kHz, reducir carátulas, generar el índice y formatear la SD. Es la evolución del script.
-- **AAC por Bluetooth** en lugar de SBC ([formatos](apuntes/formatos-y-almacenamiento.md)).
+- **AAC por Bluetooth** en lugar de SBC ([formatos](apuntes/audio-y-bluetooth/formatos-y-almacenamiento.md)).

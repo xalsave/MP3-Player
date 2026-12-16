@@ -17,7 +17,7 @@ Después: **tabla de pines** en `docs/pinout.md`.
 | # | Tarea | Notas |
 |---|---|---|
 | 1 | Reescribir el plan de pruebas del hito 1 | ▶ siguiente |
-| 2 | Tabla de pines (`docs/pinout.md`) | Respetar los pines de arranque y los de la flash ([apunte](apuntes/pines-de-arranque-y-sd.md)) |
+| 2 | Tabla de pines (`docs/pinout.md`) | Respetar los pines de arranque y los de la flash ([apunte](apuntes/procesador-y-firmware/pines-de-arranque-y-sd.md)) |
 | 3 | Pruebas del piloto | Las define el plan nuevo: SD (SPI y SDMMC), «atrás», PCNT, CPU de Helix, RAM con LVGL, consumo |
 | 4 | ¿La librería A2DP puede mandar el volumen a los auriculares? | Para la rueda en «escuchando ahora» |
 | 5 | Estudiar el circuito de encendido suave | Decide qué botón enciende |

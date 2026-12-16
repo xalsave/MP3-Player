@@ -76,7 +76,7 @@ docs/              bóveda de Obsidian (su config, .obsidian/, fuera de git)
   glosario.md      términos en orden alfabético, con mini explicación
   hitos/           un plan por hito, con pruebas y criterios
   diario/          una entrada por sesión (AAAA-MM-DD.md)
-  apuntes/         una nota por concepto aprendido
+  apuntes/         una nota por concepto, en subcarpetas por tema (índice: apuntes/README.md)
   img/             imágenes de las notas (SVG)
   datasheets/      PDFs originales (fuera de git)
 ```
@@ -86,7 +86,7 @@ docs/              bóveda de Obsidian (su config, .obsidian/, fuera de git)
 **El proyecto es para aprender.** Cada concepto técnico nuevo se explica brevemente y va a `docs/apuntes/`.
 
 **Cómo explicar (vale para todas las sesiones):**
-- **No dar nada por sabido** de arquitectura de procesadores ni de firmware (núcleos, memorias, tareas, periféricos…). La base está en `docs/apuntes/esp32-por-dentro.md`: se enlaza y se amplía.
+- **No dar nada por sabido** de arquitectura de procesadores ni de firmware (núcleos, memorias, tareas, periféricos…). La base está en `docs/apuntes/procesador-y-firmware/esp32-por-dentro.md`: se enlaza y se amplía.
 - **Guiado y por pasos:** Paso 1, Paso 2… y cada uno se apoya en el anterior. Esquemas y tablas, sin bloques largos de texto.
 - **Glosario:** cada término nuevo (sigla, librería, protocolo) se añade a `docs/glosario.md` con 1–2 líneas y "→ dónde aparece". En cada nota se enlaza la primera vez que sale: `[PCM](../glosario.md#PCM)`. Los títulos del glosario van sin paréntesis ni barras, para que los enlaces funcionen.
 - **Diagramas como imagen, nunca en ASCII:** en los `.md`, bloques **Mermaid** (Obsidian y GitHub los dibujan); lo que Mermaid no sabe dibujar (formas de onda, gráficas), como SVG en `docs/img/`. En el chat, diagramas renderizados (widget), no ASCII.

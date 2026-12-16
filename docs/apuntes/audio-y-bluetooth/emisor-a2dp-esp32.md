@@ -4,7 +4,7 @@ Cómo funciona la demo `firmware/pruebas/a2dp_mp3` (2026-12-15) y qué hace falt
 
 ## La idea
 
-Antes de leer: [El ESP32 por dentro](esp32-por-dentro.md) (núcleos, memorias y tareas).
+Antes de leer: [El ESP32 por dentro](../procesador-y-firmware/esp32-por-dentro.md) (núcleos, memorias y tareas).
 
 ```mermaid
 flowchart LR
@@ -21,9 +21,9 @@ flowchart LR
   AUR -- "AVRCP: play/pausa, ±pista, volumen" --> CB
 ```
 
-Términos: [Helix](../glosario.md#Helix), [PCM](../glosario.md#PCM), [SBC](../glosario.md#SBC), [XIP](../glosario.md#XIP), [búfer](../glosario.md#Búfer), [A2DP](../glosario.md#A2DP), [AVRCP](../glosario.md#AVRCP).
+Términos: [Helix](../../glosario.md#Helix), [PCM](../../glosario.md#PCM), [SBC](../../glosario.md#SBC), [XIP](../../glosario.md#XIP), [búfer](../../glosario.md#Búfer), [A2DP](../../glosario.md#A2DP), [AVRCP](../../glosario.md#AVRCP).
 
-**[Productor y consumidor](../glosario.md#Productor-consumidor).** Hay dos tareas que van a ritmos distintos, una en cada núcleo, y las une un búfer:
+**[Productor y consumidor](../../glosario.md#Productor-consumidor).** Hay dos tareas que van a ritmos distintos, una en cada núcleo, y las une un búfer:
 
 | Tarea | Núcleo | Regla |
 |---|---|---|
@@ -81,7 +81,7 @@ flowchart LR
 
 ## Qué hace falta para que sea el diseño final
 
-1. ✅ **Decidido el 2026-12-16: la v1 es el ESP32 clásico.** Arquitectura: [arquitectura-v1.md](../arquitectura-v1.md).
+1. ✅ **Decidido el 2026-12-16: la v1 es el ESP32 clásico.** Arquitectura: [arquitectura-v1.md](../../arquitectura-v1.md).
 2. **Hardware:**
    - Módulo **WROOM-32E**, que no tiene USB nativo: hace falta un chip USB-serie (CP2102 o CH340) o un conector de programación.
    - Ranura microSD por SPI o SDMMC (se prueban las dos en el piloto).
@@ -93,7 +93,7 @@ flowchart LR
 4. **Firmware:**
    - Leer de la SD (FAT) en vez de la flash, y volver a la tabla de particiones por defecto.
    - Lista de pistas, con siguiente/anterior = cambio de pista.
-   - ~~Títulos leídos directamente de las etiquetas ID3~~ → **decidido el 2026-12-16:** el script del PC genera el índice de títulos y las carátulas reducidas ([arquitectura v1](../arquitectura-v1.md)).
+   - ~~Títulos leídos directamente de las etiquetas ID3~~ → **decidido el 2026-12-16:** el script del PC genera el índice de títulos y las carátulas reducidas ([arquitectura v1](../../arquitectura-v1.md)).
    - Informar a los auriculares de si está sonando o en pausa (notificación AVRCP).
    - Quitar los registros de depuración (`CORE_DEBUG_LEVEL`).
 5. **Medidas pendientes:**

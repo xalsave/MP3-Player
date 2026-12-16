@@ -1,7 +1,7 @@
 # El ESP32 por dentro
 
 Nota de fundamentos: lo que hay que saber del chip para entender el firmware. Se lee en 5 pasos, y cada paso usa el anterior.
-Los datos son del [datasheet](../componentes.md) (ESP-DS). Los términos en azul llevan al [glosario](../glosario.md).
+Los datos son del [datasheet](../../componentes.md) (ESP-DS). Los términos en azul llevan al [glosario](../../glosario.md).
 
 ---
 
@@ -25,17 +25,17 @@ flowchart LR
   PER --- PINES["Pines GPIO"]
 ```
 
-- **2 [núcleos](../glosario.md#Núcleo):** dos CPU completas. Pueden hacer dos cosas **a la vez de verdad**.
-- **[Periféricos](../glosario.md#Periférico):** bloques de hardware con una función fija. La CPU los configura y ellos **trabajan solos**.
+- **2 [núcleos](../../glosario.md#Núcleo):** dos CPU completas. Pueden hacer dos cosas **a la vez de verdad**.
+- **[Periféricos](../../glosario.md#Periférico):** bloques de hardware con una función fija. La CPU los configura y ellos **trabajan solos**.
 - **La flash está fuera del chip** (dentro de la tapa metálica del módulo) y se lee por SPI.
 
 ## Paso 2 · Las memorias: cada una para una cosa
 
 | Memoria | Tamaño | ¿Se borra al apagar? | Velocidad | Qué guarda aquí |
 |---|---|---|---|---|
-| [SRAM](../glosario.md#RAM) | 520 KB | Sí | Muy rápida | Variables, [búferes](../glosario.md#Búfer), la pila Bluetooth |
-| [Flash](../glosario.md#Flash) | 4 MB | No | Media (con caché) | El programa, [NVS](../glosario.md#NVS) y lo que se incruste |
-| [PSRAM](../glosario.md#PSRAM) | 0 (2 MB en variantes R2) | Sí | Más lenta que la SRAM | Gráficos grandes |
+| [SRAM](../../glosario.md#RAM) | 520 KB | Sí | Muy rápida | Variables, [búferes](../../glosario.md#Búfer), la pila Bluetooth |
+| [Flash](../../glosario.md#Flash) | 4 MB | No | Media (con caché) | El programa, [NVS](../../glosario.md#NVS) y lo que se incruste |
+| [PSRAM](../../glosario.md#PSRAM) | 0 (2 MB en variantes R2) | Sí | Más lenta que la SRAM | Gráficos grandes |
 | microSD | GB | No | Lenta | Música, imágenes, temas |
 
 **Idea clave:** la SRAM es pequeña y la comparte todo el mundo; la pila Bluetooth se lleva una buena parte. ⏳ Medir cuánta queda libre (`ESP.getFreeHeap()`).
@@ -46,19 +46,19 @@ La CPU **no mueve cada bit**: le encarga el trabajo a un periférico y sigue con
 
 | Mecanismo | Qué hace | Ejemplo aquí |
 |---|---|---|
-| **Periférico** | Hace una tarea fija en hardware | El [PCNT](../glosario.md#PCNT) cuenta los pasos del encoder solo |
-| [DMA](../glosario.md#DMA) | Copia memoria ↔ periférico sin la CPU | Enviar una imagen a la TFT por SPI |
-| [Interrupción](../glosario.md#Interrupción) | El hardware avisa a la CPU, que para un momento | Se ha pulsado el botón de atrás |
+| **Periférico** | Hace una tarea fija en hardware | El [PCNT](../../glosario.md#PCNT) cuenta los pasos del encoder solo |
+| [DMA](../../glosario.md#DMA) | Copia memoria ↔ periférico sin la CPU | Enviar una imagen a la TFT por SPI |
+| [Interrupción](../../glosario.md#Interrupción) | El hardware avisa a la CPU, que para un momento | Se ha pulsado el botón de atrás |
 
 ## Paso 4 · FreeRTOS: muchas tareas, 2 núcleos
 
-[FreeRTOS](../glosario.md#FreeRTOS) reparte la CPU entre **[tareas](../glosario.md#Tarea)**. Puede haber muchas más tareas que núcleos.
+[FreeRTOS](../../glosario.md#FreeRTOS) reparte la CPU entre **[tareas](../../glosario.md#Tarea)**. Puede haber muchas más tareas que núcleos.
 
 **Analogía:** un cocinero (núcleo) con varios platos (tareas). Cuando un plato está "en el horno" (la tarea espera), atiende otro. Si se quema algo urgente, lo deja todo.
 
 Tres reglas:
 1. **Una tarea que espera no gasta CPU.** Está *bloqueada* (esperando datos o hueco en un búfer) y el planificador pone otra.
-2. **Manda la [prioridad](../glosario.md#Prioridad).** Si se despierta una tarea más prioritaria, interrumpe a la que está corriendo.
+2. **Manda la [prioridad](../../glosario.md#Prioridad).** Si se despierta una tarea más prioritaria, interrumpe a la que está corriendo.
 3. **Las tareas se hablan con colas.** Una mete un mensaje ("siguiente pista") y otra lo saca. Así no se pisan los datos.
 
 ## Paso 5 · Quién hace qué en el reproductor

@@ -16,11 +16,11 @@ flowchart LR
   B3["LiPo"] --> BB["Buck-boost 3,3 V"] --> O3["Alto en todo el rango<br/>más diseño"]
 ```
 
-Un [LDO](../glosario.md#LDO) rinde Vout / Vin ([nota del LDO](ldo-eficiencia.md)): 3,3 / 4,2 = 79 % y 3,3 / 3,7 = 89 %. El [buck-boost](../glosario.md#Buck-boost) sube o baja según haga falta.
+Un [LDO](../../glosario.md#LDO) rinde Vout / Vin ([nota del LDO](ldo-eficiencia.md)): 3,3 / 4,2 = 79 % y 3,3 / 3,7 = 89 %. El [buck-boost](../../glosario.md#Buck-boost) sube o baja según haga falta.
 
 **Paso 3 · El rizado ya no se oye.** El audio es digital hasta los auriculares: el ruido de la fuente no llega al DAC (que está en los auriculares). Los criterios pasan a ser **la autonomía y la sencillez**.
 
-**Paso 4 · Programar sin USB propio.** El WROOM-32E necesita un chip USB-serie ([CP2102](../glosario.md#CP2102) o similar). El [reset automático](../glosario.md#Reset%20automático) usa DTR y RTS para mover EN y GPIO0.
+**Paso 4 · Programar sin USB propio.** El WROOM-32E necesita un chip USB-serie ([CP2102](../../glosario.md#CP2102) o similar). El [reset automático](../../glosario.md#Reset%20automático) usa DTR y RTS para mover EN y GPIO0.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ flowchart LR
 ```
 
 ## En este proyecto
-- **Un único USB-C carga y programa** → el cargador y el USB-serie van en la PCB. [Arquitectura v1](../arquitectura-v1.md), bloques 6 y 7.
+- **Un único USB-C carga y programa** → el cargador y el USB-serie van en la PCB. [Arquitectura v1](../../arquitectura-v1.md), bloques 6 y 7.
 - La alimentación se decide **en febrero**, con el consumo medido de la demo (reposo, reproduciendo, luz de la TFT sí/no).
 
 ## Compruébate

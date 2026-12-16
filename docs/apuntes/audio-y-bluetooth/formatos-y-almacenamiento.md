@@ -2,7 +2,7 @@
 
 ## La idea
 
-Términos: [bitrate](../glosario.md#Bitrate), [CBR y VBR](../glosario.md#CBR%20y%20VBR), [códec](../glosario.md#Códec), [SBC](../glosario.md#SBC), [recompresión](../glosario.md#Recompresión), [remuestreo](../glosario.md#Remuestreo), [tasa de muestreo](../glosario.md#Tasa%20de%20muestreo).
+Términos: [bitrate](../../glosario.md#Bitrate), [CBR y VBR](../../glosario.md#CBR%20y%20VBR), [códec](../../glosario.md#Códec), [SBC](../../glosario.md#SBC), [recompresión](../../glosario.md#Recompresión), [remuestreo](../../glosario.md#Remuestreo), [tasa de muestreo](../../glosario.md#Tasa%20de%20muestreo).
 
 **Tamaño = bitrate × duración.**
 ```

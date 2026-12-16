@@ -7,6 +7,7 @@ description: Abre una sesión de trabajo del MP3-Player. Lee el estado del proye
 
 1. Lee, en este orden:
    - `CLAUDE.md`
+   - `docs/estado.md` (el tablero): la *Siguiente sesión* es la opción recomendada del paso 3.
    - El hito en curso en `docs/hitos/`: el primero que tenga alguna prueba sin marcar (☐).
    - La última entrada de `docs/diario/` (por nombre de archivo, la más reciente). Fíjate en "Dudas y siguiente paso".
 2. Resume en **5 líneas como máximo**:

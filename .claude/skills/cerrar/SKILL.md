@@ -12,6 +12,11 @@ description: Cierra una sesión de trabajo del MP3-Player. Escribe la entrada de
 2. **Hito:** en `docs/hitos/`, marca ✅ las pruebas superadas (o ❌ con el motivo) y rellena el juicio si procede.
 3. **Datos:** cifras nuevas de las piezas → `docs/componentes.md`, con su fuente. Decisiones de arquitectura → `CLAUDE.md`.
 4. **Apuntes:** cada concepto técnico nuevo → nota en `docs/apuntes/` con el formato de las demás (idea, en este proyecto, compruébate, en mis palabras) y una línea en `docs/apuntes/README.md`. Enlázalos desde la entrada del diario.
+4b. **Tablero `docs/estado.md`:** pon la fecha de hoy y actualiza:
+   - *Siguiente sesión*: lo que toca ahora, con el material.
+   - *Cola de tareas*: quita lo hecho y añade lo que ha quedado abierto.
+   - *Decisiones abiertas*: quita las tomadas (pasan a `CLAUDE.md`) y añade las nuevas, con cuándo y con qué datos se deciden.
+   - *Deberes de aprendizaje* y *Últimas sesiones*: añade esta sesión con enlace a su diario.
 5. **Pide "Lo que aprendí":** resume en 3 líneas lo que se ha apuntado y el siguiente paso, y termina con:
    > **Escribe aquí "Lo que aprendí" de esta sesión** (como te salga; yo solo le doy formato).
 

@@ -70,6 +70,7 @@ firmware/   código del ESP32 (PlatformIO)
 hardware/   proyecto KiCad
 enclosure/  caja 3D (STL + fuente)
 docs/              bóveda de Obsidian (su config, .obsidian/, fuera de git)
+  estado.md        tablero: siguiente sesión, tareas y decisiones abiertas
   componentes.md   fuente única de datos de las piezas
   arquitectura-v1.md  propuesta de la v1 y estado de cada bloque
   glosario.md      términos en orden alfabético, con mini explicación
